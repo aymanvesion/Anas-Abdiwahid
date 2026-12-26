@@ -17,15 +17,6 @@
 
 const ADS = [
   {
-    // Reel: Jazeera University — JANIC Annual Showcase 2026 (17 Dec 2026) (kan ugu horreeya)
-    url: 'https://www.facebook.com/reel/1862663851598622/',
-    title: {
-      en: 'Video: JANIC Annual Showcase 2026 – Jazeera University',
-      so: 'Video: Bandhigga Sannadlaha ah ee JANIC 2026 – Jazeera University',
-      ar: 'فيديو: معرض JANIC السنوي 2026 – Jazeera University'
-    }
-  },
-  {
     // Reel: Arkaan Leadership and Innovation Hub — Anas oo bandhigaya Radar Detection System
     url: 'https://www.facebook.com/reel/1201196458913677/',
     title: {

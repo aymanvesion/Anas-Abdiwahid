@@ -1097,3 +1097,15 @@ function toggleAllCertificates() {
 setLanguage(currentLang);
 
 console.log('%c Anas Abdiwahid Hussein – Portfolio Loaded', 'color:#4361ee;font-weight:bold;font-size:14px');
+
+/* ── Facebook videos in "Videos & Media": load at the card's real width
+      (Facebook's player has a fixed size, so it would be cut off otherwise) ── */
+const fbVideoObserver = new ResizeObserver(entries => {
+  entries.forEach(({ target }) => {
+    const width = Math.round(target.clientWidth);
+    if (!width || Math.abs(width - (Number(target.dataset.fbWidth) || 0)) < 10) return;
+    target.dataset.fbWidth = width;
+    target.src = `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(target.dataset.fbVideo)}&show_text=false&width=${width}`;
+  });
+});
+document.querySelectorAll('iframe[data-fb-video]').forEach(frame => fbVideoObserver.observe(frame));
