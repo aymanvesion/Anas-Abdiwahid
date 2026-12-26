@@ -775,24 +775,76 @@ statNums.forEach(el => counterObserver.observe(el));
   }
 
   // Handle Tab Switch
-  tabBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const targetTab = btn.getAttribute('data-tab');
-      
-      tabBtns.forEach(b => b.classList.remove('active'));
-      tabPanels.forEach(p => p.classList.remove('active'));
+  function showTab(btn) {
+    const targetTab = btn.getAttribute('data-tab');
 
-      btn.classList.add('active');
-      const activePanel = document.getElementById(`panel-${targetTab}`);
-      if (activePanel) {
-        activePanel.classList.add('active');
-        const track = activePanel.querySelector('.panel-slider-track');
-        if (track) {
-          setTimeout(() => updateSlider(track.id), 50);
-        }
+    tabBtns.forEach(b => b.classList.remove('active'));
+    tabPanels.forEach(p => p.classList.remove('active'));
+
+    btn.classList.add('active');
+    const activePanel = document.getElementById(`panel-${targetTab}`);
+    if (activePanel) {
+      activePanel.classList.add('active');
+      const track = activePanel.querySelector('.panel-slider-track');
+      if (track) {
+        setTimeout(() => updateSlider(track.id), 50);
       }
+    }
+  }
+
+  tabBtns.forEach(btn => btn.addEventListener('click', () => {
+    showTab(btn);
+    waitUntil = Date.now() + AFTER_CLICK;
+  }));
+
+  /* ── Auto-rotate: Videos → Systems → Posters → Videos ... ──
+        Beddel ROTATE_EVERY haddii aad rabto dhaqso ama gaabis (6000 = 6 ilbiriqsi) */
+  const ROTATE_EVERY = 6000;
+  const AFTER_CLICK = 20000;   // visitor used the tabs/arrows → leave their choice for 20s
+  let waitUntil = Date.now() + ROTATE_EVERY;
+  let hovering = false;
+  let inView = false;
+  let stopped = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const rotator = document.querySelector('.category-panels-container');
+
+  if (rotator) {
+    rotator.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hovering = true; });
+    rotator.addEventListener('pointerleave', () => { hovering = false; });
+    rotator.addEventListener('click', () => { waitUntil = Date.now() + AFTER_CLICK; });
+    // A Facebook video was pressed: we can't tell when it ends, so stop rotating
+    window.addEventListener('blur', () => setTimeout(() => {
+      const el = document.activeElement;
+      if (el && el.tagName === 'IFRAME' && rotator.contains(el)) stopped = true;
+    }, 0));
+    new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && !inView) waitUntil = Math.max(waitUntil, Date.now() + ROTATE_EVERY);
+      inView = entry.isIntersecting;
+    }, { threshold: 0.3 }).observe(rotator);
+
+    setInterval(() => {
+      if (stopped || hovering || !inView || document.hidden || Date.now() < waitUntil) return;
+      if ([...rotator.querySelectorAll('video')].some(v => !v.paused && !v.ended)) return;
+      const list = [...tabBtns];
+      showTab(list[(list.findIndex(b => b.classList.contains('active')) + 1) % list.length]);
+      waitUntil = Date.now() + ROTATE_EVERY;
+    }, 500);
+  }
+
+  // Keep one height for all tabs, so the page below doesn't jump when they change
+  function equalizeHeight() {
+    if (!rotator) return;
+    rotator.style.minHeight = '';
+    const heights = [...tabPanels].map(p => {
+      const shown = p.style.display;
+      p.style.display = 'block';
+      const h = p.offsetHeight;
+      p.style.display = shown;
+      return h;
     });
-  });
+    rotator.style.minHeight = Math.max(...heights) + 'px';
+  }
+  equalizeHeight();
+  window.addEventListener('load', equalizeHeight);
 
   // Handle Prev / Next Arrows
   document.querySelectorAll('.panel-arrow').forEach(arrow => {
@@ -822,6 +874,7 @@ statNums.forEach(el => counterObserver.observe(el));
 
   // Window resize handler
   window.addEventListener('resize', () => {
+    equalizeHeight();
     updateSlider('track-systems');
     updateSlider('track-posters');
   });
