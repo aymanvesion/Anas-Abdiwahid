@@ -17,6 +17,20 @@
 
 const ADS = [
   {
+    // Reel: Arkaan Leadership and Innovation Hub — Anas oo bandhigaya Radar Detection System (kan ugu horreeya)
+    url: 'https://www.facebook.com/reel/1201196458913677/',
+    title: {
+      en: 'Video: Radar Detection System – Arkaan Leadership and Innovation Hub',
+      so: 'Video: Nidaamka Radar-ka ee Ogaanshaha Diyaaradaha – Arkaan Leadership and Innovation Hub',
+      ar: 'فيديو: نظام الكشف بالرادار – Arkaan Leadership and Innovation Hub'
+    },
+    role: {
+      en: 'Exhibitor – Radar Detection System',
+      so: 'Bandhige – Nidaamka Radar-ka ee Ogaanshaha Diyaaradaha',
+      ar: 'عارض – نظام الكشف بالرادار'
+    }
+  },
+  {
     // Xayeysiinta adeegyadayda: "Ganacsigaagu ma leeyahay website?" (8 Nov 2026)
     url: 'https://www.facebook.com/permalink.php?story_fbid=pfbid02unGHAshUjAGjNmbj88VP5BxsRPJCxYcvciYhxSkZAsYEbBhEDMTV2YpeHhf1Rgn8l&id=61588240124486',
     title: {
