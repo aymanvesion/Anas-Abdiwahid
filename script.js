@@ -624,7 +624,6 @@ window.addEventListener('scroll', () => {
     backTop.classList.remove('visible');
   }
   updateActiveNav();
-  revealOnScroll();
 });
 
 /* ── Active nav link ── */
